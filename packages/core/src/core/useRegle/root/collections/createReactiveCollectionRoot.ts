@@ -1,5 +1,5 @@
 import type { ComputedRef, EffectScope, Ref, ToRefs, WatchStopHandle } from 'vue';
-import { computed, effectScope, reactive, ref, toRef, toValue, watch, watchEffect } from 'vue';
+import { computed, effectScope, reactive, ref, toRaw, toRef, toValue, watch, watchEffect } from 'vue';
 import { cloneDeep, isEmpty } from '../../../../../../shared';
 import type {
   $InternalRegleCollectionErrors,
@@ -218,21 +218,24 @@ export function createReactiveCollectionStatus({
       $eachStatus.value = state.value
         .map((value, index) => {
           const currentValue = toRef(() => value);
-          if (value.$id && $eachStatus.value.find((each) => each.$id === value.$id)) {
-            const existingStatus = storage.getArrayStatus($id.value, value.$id);
-            if (existingStatus) {
-              // Keep the reactive index tracker in sync with the new position so that
-              // `$schemaErrors` lookups inside the element follow the current location
-              // after swaps/reorderings (see createCollectionElement).
-              const indexRef = currentIndexes.get(value.$id);
-              if (indexRef) {
-                indexRef.value = index;
-              }
-              survivingIds.add(value.$id);
-              existingStatus.$value = currentValue;
-              return existingStatus;
+          const existingStatus =
+            value.$id && $eachStatus.value.find((each) => each.$id === value.$id)
+              ? storage.getArrayStatus($id.value, value.$id)
+              : undefined;
+          // Only reuse the stored status when it is still bound to this exact object.
+          // With `$key`, a replacement object shares the same `$id` and overwrites the stored status,
+          // so restoring the original object must recreate the element (#416).
+          if (value.$id && existingStatus && toRaw(existingStatus.$value) === toRaw(value)) {
+            // Keep the reactive index tracker in sync with the new position so that
+            // `$schemaErrors` lookups inside the element follow the current location
+            // after swaps/reorderings (see createCollectionElement).
+            const indexRef = currentIndexes.get(value.$id);
+            if (indexRef) {
+              indexRef.value = index;
             }
-            return null;
+            survivingIds.add(value.$id);
+            existingStatus.$value = currentValue;
+            return existingStatus;
           } else {
             const { scope, unwrapped } = unwrapGetter(rulesDef.value.$each, currentValue, index);
             if (scope) {
@@ -265,7 +268,18 @@ export function createReactiveCollectionStatus({
             });
 
             if (element) {
-              if (element.$id) survivingIds.add(element.$id);
+              if (element.$id) {
+                // An item sharing the `$key` of a previous item was replaced by a new object:
+                // mark it dirty, like a replaced nested object (#416).
+                if (
+                  previousStatus.some((status) => status.$id === element.$id) &&
+                  scopeState.$autoDirty.value &&
+                  !scopeState.$silent.value
+                ) {
+                  element.$touch(false, true);
+                }
+                survivingIds.add(element.$id);
+              }
               return element;
             }
             return null;
@@ -275,8 +289,8 @@ export function createReactiveCollectionStatus({
 
       previousStatus
         .filter(($each) => !state.value?.find((f) => $each.$id === f.$id))
-        .forEach((_, index) => {
-          storage.deleteArrayStatus($id.value, index.toString());
+        .forEach(($each) => {
+          storage.deleteArrayStatus($id.value, $each.$id);
         });
 
       // Drop index trackers for items that no longer exist in the array.
