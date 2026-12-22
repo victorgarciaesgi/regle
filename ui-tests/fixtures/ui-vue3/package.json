@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev --port=9130",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "build": "run-p typecheck \"build-only {@}\" --",
     "preview": "vp preview",
     "build-only": "vp build",
     "typecheck": "vue-tsc --noEmit --project ./tsconfig.app.json"
