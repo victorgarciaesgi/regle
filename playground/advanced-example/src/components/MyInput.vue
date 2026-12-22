@@ -11,7 +11,7 @@
         'border-red-400': field?.$error,
         'border-orange-300': field?.$pending,
       }"
-      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"
+      class="mt-1 block w-full rounded-md border-gray-300 shadow-xs focus:border-blue-600"
       :placeholder
     />
     <span v-if="field?.$pending" class="text-orange-300 text-xs"> Checking... </span>

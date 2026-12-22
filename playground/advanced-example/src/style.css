@@ -1,3 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
