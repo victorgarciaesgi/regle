@@ -21,34 +21,34 @@ allowBuilds:
 
 catalog:
   '@arethetypeswrong/core': 0.18.5
-  '@nuxt/kit': 4.6.4
-  '@nuxt/schema': 4.6.4
+  '@nuxt/kit': 4.7.1
+  '@nuxt/schema': 4.7.1
   '@pinia/nuxt': 1.0.3
-  '@playwright/test': 1.65.1
+  '@playwright/test': 1.66.0
   '@total-typescript/ts-reset': 0.6.1
-  '@types/node': 24.19.2
-  '@vitejs/plugin-vue': 6.0.11
-  '@vitejs/plugin-vue-jsx': 5.1.6
-  '@vue/compiler-dom': 3.5.45
+  '@types/node': 24.19.5
+  '@vitejs/plugin-vue': 6.1.1
+  '@vitejs/plugin-vue-jsx': 5.1.7
+  '@vue/compiler-dom': 3.5.47
   '@vue/devtools-api': 8.2.1
   '@vue/devtools-kit': 8.2.1
-  '@vue/reactivity': 3.5.45
-  '@vue/runtime-core': 3.5.45
-  '@vue/runtime-dom': 3.5.45
-  '@vue/server-renderer': 3.5.45
-  '@vue/shared': 3.5.45
+  '@vue/reactivity': 3.5.47
+  '@vue/runtime-core': 3.5.47
+  '@vue/runtime-dom': 3.5.47
+  '@vue/server-renderer': 3.5.47
+  '@vue/shared': 3.5.47
   '@vue/test-utils': 2.6.0
   arktype: 2.2.9
   check-password-strength: 3.0.0
-  nuxt: 4.6.4
+  nuxt: 4.7.1
   pinia: 4.1.0
-  playwright: 1.65.1
-  playwright-core: 1.65.1
+  playwright: 1.66.0
+  playwright-core: 1.66.0
   publint: 0.3.25
-  sass: 1.108.2
+  sass: 1.109.0
   tailwindcss: 4.3.5
-  tsdown: 0.23.7
-  tsx: 4.23.15
+  tsdown: 0.23.10
+  tsx: 4.23.16
   type-fest: 5.10.0
   # TypeScript 7 native compiler (tsc). Kept under an alias so the `typescript`
   # package can remain the Strada/JS 6.x API for vue-tsc / Volar (the
@@ -56,15 +56,15 @@ catalog:
   # See: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
   '@typescript/native': npm:typescript@7.0.2
   typescript: 6.0.3
-  valibot: 1.5.0
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vitest: 5.1.0
-  vite-plus: 1.6.0
+  valibot: 1.6.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vitest: 5.1.2
+  vite-plus: 1.10.0
   vite-plugin-vue-devtools: 8.2.1
-  vue: 3.5.45
-  vue-eslint-parser: 10.4.2
-  vue-router: 5.5.1
-  vue-tsc: 3.3.14
+  vue: 3.5.47
+  vue-eslint-parser: 10.5.1
+  vue-router: 5.7.1
+  vue-tsc: 3.4.1
   zod: 4.6.7
 
 engineStrict: true
