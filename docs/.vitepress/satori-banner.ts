@@ -30,9 +30,11 @@ export async function generateSatoriBanner({
   const fontBuffer = await fs.promises.readFile(path.resolve(import.meta.dirname, './theme/inter.ttf'));
 
   const convertedHtml = html`<div
-    style="height:100%;width:100%;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;background-color:#0b0d0c;font-size:32px;font-weight:600;padding:0 40px;column-gap:40px;background-image:radial-gradient(circle at 25px 25px, rgba(255,255,255, 0.5) 1%, transparent 0%), radial-gradient(circle at 75px 75px, rgba(0, 187, 127, 0.3) 2%, transparent 0%);background-size:100px 100px"
+    style="height:100%;width:100%;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;background-color:#0b0d0c;font-size:32px;padding:0 40px;column-gap:40px;background-image:radial-gradient(circle at 25px 25px, rgba(255,255,255, 0.5) 1%, transparent 0%), radial-gradient(circle at 75px 75px, rgba(0, 187, 127, 0.3) 2%, transparent 0%);background-size:100px 100px"
   >
-    <div style="display:flex;flex-direction:column;max-width:450px;flex-wrap:wrap;row-gap:4px;color:white">
+    <div
+      style="display:flex;flex-direction:column;flex-shrink:0;max-width:450px;flex-wrap:wrap;row-gap:4px;color:white"
+    >
       <div
         style="font-size:24px;font-weight:normal;line-height:1.3;color:transparent;background-image:linear-gradient(90deg, #1aedaa, #00bb7f);background-clip:text;-webkit-background-clip:text"
       >
@@ -56,7 +58,12 @@ export async function generateSatoriBanner({
           <path d="m249.6 325.8 33.2 62.7h80l-58-109.7z" style="fill:#fff"></path>
         </g>
       </svg>
-      <svg xmlns="http://www.w3.org/2000/svg" width="900" style="top:-30px;left:-200px;opacity:0.7" height="500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        style="position:relative;top:-30px;left:-100px;opacity:0.7"
+        height="500"
+      >
         <defs>
           <filter id="f" x="-100%" y="-100%" width="400%" height="300%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="100"></feGaussianBlur>
