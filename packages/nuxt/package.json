@@ -54,7 +54,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@nuxt/module-builder": "1.0.4",
-    "@nuxt/test-utils": "4.4.0",
+    "@nuxt/test-utils": "4.5.0",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
