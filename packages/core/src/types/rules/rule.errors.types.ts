@@ -1,7 +1,13 @@
-import type { EmptyObject, IsAny, IsEmptyObject, IsUnknown, OrAll, Paths } from 'type-fest';
+import type { EmptyObject, IsAny, IsUnknown, OrAll, Paths } from 'type-fest';
 import type { MaybeRef, UnwrapRef } from 'vue';
 import type { FieldRegleBehaviourOptions } from '../core';
-import type { HasNamedKeys, IsRegleStatic, JoinDiscriminatedUnions, UnwrapMaybeRef } from '../utils';
+import type {
+  HasNamedKeys,
+  IsEmptyOrLooseRecord,
+  IsRegleStatic,
+  JoinDiscriminatedUnions,
+  UnwrapMaybeRef,
+} from '../utils';
 import type { InlineRuleDeclaration, RegleFormPropertyType, ReglePartialRuleTree } from './rule.declaration.types';
 import type { RegleRuleDefinitionLight, RegleRuleMetadataDefinition } from './rule.definition.type';
 import type { RegleRuleStatus } from './rule.status.types';
@@ -170,7 +176,7 @@ export type RegleFieldIssue<TRules extends RegleFormPropertyType<unknown> = Empt
   readonly $message: string;
   [x: string]: unknown;
 } & RegleIssueCustomMetadata &
-  (IsEmptyObject<TRules> extends true
+  (IsEmptyOrLooseRecord<TRules> extends true
     ? {
         readonly $rule: string;
       }
@@ -189,7 +195,7 @@ export type RegleExternalFieldIssue = Pick<RegleFieldIssue, '$message'> &
   Record<string, unknown>;
 
 export type ComputeFieldRules<TState extends any, TRules extends MaybeRef<RegleFormPropertyType<unknown>>> =
-  OrAll<[IsEmptyObject<UnwrapRef<TRules>>, IsEmptyObject<TState>, IsAny<UnwrapRef<TRules>>]> extends true
+  OrAll<[IsEmptyOrLooseRecord<UnwrapRef<TRules>>, IsEmptyOrLooseRecord<TState>, IsAny<UnwrapRef<TRules>>]> extends true
     ? {
         readonly [x: string]: RegleRuleStatus<TState, any[], any>;
       }

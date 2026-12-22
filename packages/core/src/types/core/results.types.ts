@@ -1,4 +1,4 @@
-import type { EmptyObject, IsAny, IsEmptyObject, IsUnknown } from 'type-fest';
+import type { EmptyObject, IsAny, IsUnknown } from 'type-fest';
 import type { MaybeRef, Raw, UnwrapRef } from 'vue';
 import type {
   $InternalRegleCollectionErrors,
@@ -21,6 +21,7 @@ import type {
   ExtendOnlyRealRecord,
   ExtractFromGetter,
   HasNamedKeys,
+  IsEmptyOrLooseRecord,
   isRecordLiteral,
   JoinDiscriminatedUnions,
   Maybe,
@@ -66,7 +67,7 @@ export type RegleResult<
         ? unknown
         : IsAny<Data> extends true
           ? unknown
-          : IsEmptyObject<TRules> extends true
+          : IsEmptyOrLooseRecord<TRules> extends true
             ? isRecordLiteral<Data> extends true
               ? PartialFormState<Data extends Record<string, any> ? Data : {}>
               : MaybeOutput<Data>
@@ -102,7 +103,7 @@ export type RegleResult<
         ? unknown
         : IsAny<Data> extends true
           ? unknown
-          : IsEmptyObject<TRules> extends true
+          : IsEmptyOrLooseRecord<TRules> extends true
             ? isRecordLiteral<Data> extends true
               ? DeepSafeFormState<Data extends Record<string, any> ? Data : {}, {}>
               : MaybeOutput<Data>

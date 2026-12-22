@@ -49,7 +49,7 @@ catalog:
   tailwindcss: 4.3.5
   tsdown: 0.23.10
   tsx: 4.23.16
-  type-fest: 5.10.0
+  type-fest: 6.0.3
   # TypeScript 7 native compiler (tsc). Kept under an alias so the `typescript`
   # package can remain the Strada/JS 6.x API for vue-tsc / Volar (the
   # @typescript/typescript6 shim breaks volar's tsc patching).
