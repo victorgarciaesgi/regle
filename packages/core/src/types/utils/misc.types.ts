@@ -1,4 +1,4 @@
-import type { IsNullable, IsOptional, Or } from 'type-fest';
+import type { EmptyObject, IsNullable, IsOptional, Or } from 'type-fest';
 import type { MaybeRef, MaybeRefOrGetter, Ref, UnwrapNestedRefs, UnwrapRef } from 'vue';
 import type { MaybeRefOrComputedRef } from './object.types';
 import type { RegleStatic } from './static.types';
@@ -15,6 +15,12 @@ export type MaybeOutput<T = any> = T | undefined;
 export type MaybeNull<T> = T | null;
 export type MaybeReadonly<T> = T | Readonly<T>;
 export type NonUndefined<T> = Exclude<T, undefined>;
+
+/**
+ * `true` when no specific key is known: an empty object, or a loose record like `Record<string, any>` (the default rules type).
+ * `IsEmptyObject` from `type-fest` excludes loose records.
+ */
+export type IsEmptyOrLooseRecord<T> = T extends EmptyObject ? true : false;
 
 export type isUndefinedOrNull<T> = Or<IsOptional<T>, IsNullable<T>>;
 

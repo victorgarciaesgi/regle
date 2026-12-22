@@ -1,5 +1,5 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec';
-import type { EmptyObject, IsEmptyObject, IsUnion, IsUnknown, Or, UnionToTuple } from 'type-fest';
+import type { EmptyObject, IsUnion, IsUnknown, Or, UnionToTuple } from 'type-fest';
 import type { MaybeRef, Raw, UnwrapNestedRefs } from 'vue';
 import type {
   $InternalRegleCollectionErrors,
@@ -20,6 +20,7 @@ import type {
   FieldRegleBehaviourOptions,
   HasNamedKeys,
   InferOutput,
+  IsEmptyOrLooseRecord,
   isUndefinedOrNull,
   JoinDiscriminatedUnions,
   MaybeInput,
@@ -98,18 +99,18 @@ type ProcessNestedFields<
         readonly [
           TKey in keyof TState as TRules[TKey] extends NonNullable<TRules[TKey]>
             ? $IsFieldLevelRule<TRules[TKey]> extends true
-              ? IsEmptyObject<TRules[TKey]> extends true
+              ? IsEmptyOrLooseRecord<TRules[TKey]> extends true
                 ? TKey
                 : never
               : never
             : TKey
         ]: ComputeNestedFieldStatus<NonNullable<TState>, TRules, TKey, TShortcuts>;
-      } & (IsEmptyObject<TRules> extends true
+      } & (IsEmptyOrLooseRecord<TRules> extends true
         ? {
             readonly [
               TKey in keyof TState as TRules[TKey] extends NonNullable<TRules[TKey]>
                 ? $IsFieldLevelRule<TRules[TKey]> extends true
-                  ? IsEmptyObject<TRules[TKey]> extends true
+                  ? IsEmptyOrLooseRecord<TRules[TKey]> extends true
                     ? never
                     : TKey
                   : TKey
@@ -122,7 +123,7 @@ type ProcessNestedFields<
             readonly [
               TKey in keyof TState as TRules[TKey] extends NonNullable<TRules[TKey]>
                 ? $IsFieldLevelRule<TRules[TKey]> extends true
-                  ? IsEmptyObject<TRules[TKey]> extends true
+                  ? IsEmptyOrLooseRecord<TRules[TKey]> extends true
                     ? never
                     : TKey
                   : TKey

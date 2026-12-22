@@ -1,4 +1,4 @@
-import type { EmptyObject, IsEmptyObject, IsUnion, Or, UnionToTuple, IsNever } from 'type-fest';
+import type { EmptyObject, IsUnion, Or, UnionToTuple, IsNever } from 'type-fest';
 import type {
   ExtendedRulesDeclarations,
   InferRegleStatusType,
@@ -11,6 +11,7 @@ import type {
 } from '../rules';
 import type {
   HasNamedKeys,
+  IsEmptyOrLooseRecord,
   JoinDiscriminatedUnions,
   LazyJoinDiscriminatedUnions,
   MaybeInput,
@@ -48,7 +49,7 @@ export type NarrowVariant<
     [K in TKey]:
       | RegleFieldStatus<TValue, any, any>
       | RegleFieldStatus<MaybeInput<TValue>, any, any>
-      | (IsEmptyObject<NarrowVariantFieldExtracts<TValue>> extends true
+      | (IsEmptyOrLooseRecord<NarrowVariantFieldExtracts<TValue>> extends true
           ? EmptyObject
           : NarrowVariantFieldExtracts<TValue>[keyof NarrowVariantFieldExtracts<TValue>]);
   }
@@ -59,7 +60,7 @@ export type NarrowVariant<
       [K in TKey]:
         | RegleFieldStatus<TValue, any, any>
         | RegleFieldStatus<MaybeInput<TValue>, any, any>
-        | (IsEmptyObject<NarrowVariantFieldExtracts<TValue>> extends true
+        | (IsEmptyOrLooseRecord<NarrowVariantFieldExtracts<TValue>> extends true
             ? EmptyObject
             : NarrowVariantFieldExtracts<TValue>[keyof NarrowVariantFieldExtracts<TValue>]);
     }
@@ -141,7 +142,7 @@ type ProcessChildrenFields<
             ? {
                 // Defined keys
                 [
-                  TKey in keyof TStateTuple[TIndexInt] as IsEmptyObject<
+                  TKey in keyof TStateTuple[TIndexInt] as IsEmptyOrLooseRecord<
                     VariantRuleForKey<TStateTuple, TRulesTuple, TIndexInt, TKey>
                   > extends true
                     ? TKey extends keyof TState
@@ -159,7 +160,7 @@ type ProcessChildrenFields<
               } & {
                 // Maybe undefined keys
                 [
-                  TKey in keyof TStateTuple[TIndexInt] as IsEmptyObject<
+                  TKey in keyof TStateTuple[TIndexInt] as IsEmptyOrLooseRecord<
                     VariantRuleForKey<TStateTuple, TRulesTuple, TIndexInt, TKey>
                   > extends true
                     ? TKey extends keyof TState

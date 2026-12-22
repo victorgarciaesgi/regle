@@ -243,8 +243,8 @@ catalogs:
       specifier: 4.23.16
       version: 4.23.16
     type-fest:
-      specifier: 5.10.0
-      version: 5.10.0
+      specifier: 6.0.3
+      version: 6.0.3
     typescript:
       specifier: 6.0.3
       version: 6.0.3
@@ -529,7 +529,7 @@ importers:
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
@@ -649,7 +649,7 @@ importers:
         version: 0.3.25
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -704,7 +704,7 @@ importers:
         version: link:../core
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
@@ -756,7 +756,7 @@ importers:
         version: 3.0.9
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
@@ -808,7 +808,7 @@ importers:
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -961,7 +961,7 @@ importers:
         version: 9.1.0
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1018,7 +1018,7 @@ importers:
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
       type-fest:
         specifier: 'catalog:'
-        version: 5.10.0
+        version: 6.0.3
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -7931,6 +7931,10 @@ packages:
   type-fest@5.10.0:
     resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
     engines: {node: '>=20'}
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   type-is@2.1.0:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
@@ -16789,6 +16793,10 @@ snapshots:
       prelude-ls: 1.2.1
 
   type-fest@5.10.0:
+    dependencies:
+      tagged-tag: 1.0.0
+
+  type-fest@6.0.3:
     dependencies:
       tagged-tag: 1.0.0
 
