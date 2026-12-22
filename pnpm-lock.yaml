@@ -939,8 +939,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@andypf/json-viewer':
-        specifier: 2.8.1
-        version: 2.8.1
+        specifier: 3.0.1
+        version: 3.0.1
       '@tsconfig/node20':
         specifier: 20.1.11
         version: 20.1.11
@@ -1220,8 +1220,13 @@ packages:
   '@andrewbranch/untar.js@1.0.4':
     resolution: {integrity: sha512-pVXSwPsLuw8IGLo2Di0EaOfsk+ntVvpkk942J/sHYIkwvtKUakEcPh7HBgZ6tuimgzKSEHgCvO4XgQ05DEbwDw==}
 
-  '@andypf/json-viewer@2.8.1':
-    resolution: {integrity: sha512-p+nmc9MPB+3Wu1cSoBIG/ApYwNvO0FoqfqRlvuOjGpBuA2FW71lrCkw1khFtBDLxCyUA1s8ynh13GkQV9yYvfg==}
+  '@andypf/json-viewer@3.0.1':
+    resolution: {integrity: sha512-RfGXH4B1HIaTvD9ocJKyfN6JZVJFDw9vE0w/qY9bnoiEa24l1cuvWqD+g3s/yzB4QSuie523j/Vz2eGKJCLN2w==}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@antfu/install-pkg@2.1.0':
     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
@@ -8823,7 +8828,7 @@ snapshots:
 
   '@andrewbranch/untar.js@1.0.4': {}
 
-  '@andypf/json-viewer@2.8.1': {}
+  '@andypf/json-viewer@3.0.1': {}
 
   '@antfu/install-pkg@2.1.0':
     dependencies:
