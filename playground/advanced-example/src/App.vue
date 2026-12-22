@@ -48,7 +48,7 @@
 
 <template>
   <div class="px-6 text-gray-900 antialiased">
-    <div class="mx-auto divide-y py-12 md:max-w-4xl">
+    <div class="mx-auto divide-y divide-gray-200 py-12 md:max-w-4xl">
       <div class="py-12 flex flex-col justify-center items-center">
         <h2 class="text-2xl font-bold">Advanced Regle</h2>
         <div class="mt-8 w-[500px]">
@@ -85,14 +85,14 @@
             <div class="flex flex-col gap-2">
               <template v-if="myForm.r$.projects.$each.length">
                 <div
-                  class="rounded border border-gray-400 border-dashed p-4"
+                  class="rounded-sm border border-gray-400 border-dashed p-4"
                   v-for="(project, index) of myForm.r$.projects.$each"
                   :key="project.$id"
                 >
                   <div class="flex justify-between">
                     <span>Project {{ index + 1 }}</span>
                     <button
-                      class="mt-2 hover:bg-red-600 text-white h-6 w-6 bg-red-400 text-cs font-semibold border rounded flex items-center justify-center"
+                      class="mt-2 hover:bg-red-600 text-white h-6 w-6 bg-red-400 text-cs font-semibold border border-gray-200 rounded-sm flex items-center justify-center"
                       @click="myForm.r$.$value.projects.splice(index, 1)"
                     >
                       X
@@ -110,14 +110,14 @@
                     <div class="flex flex-col gap-2">
                       <template v-if="project.maintainers.$each.length">
                         <div
-                          class="rounded border border-gray-400 border-dashed p-4"
+                          class="rounded-sm border border-gray-400 border-dashed p-4"
                           v-for="(maintainer, index) of project.maintainers.$each"
                           :key="maintainer.$id"
                         >
                           <div class="flex justify-between">
                             <span>Maintainer {{ index + 1 }}</span>
                             <button
-                              class="mt-2 hover:bg-red-600 text-white h-6 w-6 bg-red-400 text-cs font-semibold border rounded flex items-center justify-center"
+                              class="mt-2 hover:bg-red-600 text-white h-6 w-6 bg-red-400 text-cs font-semibold border border-gray-200 rounded-sm flex items-center justify-center"
                               @click="project.$value.maintainers.splice(index, 1)"
                             >
                               X
@@ -132,11 +132,11 @@
                           </div>
                         </div>
                       </template>
-                      <div v-else class="rounded border border-gray-400 border-dashed p-4">No maintainers</div>
+                      <div v-else class="rounded-sm border border-gray-400 border-dashed p-4">No maintainers</div>
                       <FieldError :errors="project.maintainers.$errors.$self" />
                       <div class="flex justify-center">
                         <button
-                          class="bg-white mt-2 hover:bg-gray-100 text-gray-800 text-sm font-semibold py-1 px-3 border border-gray-400 rounded shadow"
+                          class="bg-white mt-2 hover:bg-gray-100 text-gray-800 text-sm font-semibold py-1 px-3 border border-gray-400 rounded-sm shadow-sm"
                           @click="project.$value.maintainers.push({ name: '' })"
                         >
                           Add a maintainer
@@ -146,34 +146,34 @@
                   </div>
                 </div>
               </template>
-              <div v-else class="rounded border border-gray-400 border-dashed p-4">No projects</div>
+              <div v-else class="rounded-sm border border-gray-400 border-dashed p-4">No projects</div>
               <FieldError :errors="myForm.r$.projects.$errors.$self" />
               <div class="flex justify-center">
                 <button
-                  class="bg-white mt-2 hover:bg-gray-100 text-gray-800 text-sm font-semibold py-1 px-3 border border-gray-400 rounded shadow"
+                  class="bg-white mt-2 hover:bg-gray-100 text-gray-800 text-sm font-semibold py-1 px-3 border border-gray-400 rounded-sm shadow-sm"
                   @click="myForm.r$.$value.projects.push({ name: '', countMaintainers: undefined, maintainers: [] })"
                 >
                   Add a project
                 </button>
               </div>
             </div>
-            <div class="flex justify-between p-3 shadow rounded border">
+            <div class="flex justify-between p-3 shadow-sm rounded-sm border border-gray-200">
               <div class="flex gap-1">
                 <button
-                  class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow"
+                  class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded-sm shadow-sm"
                   @click="reset"
                 >
                   Reset
                 </button>
                 <button
-                  class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow"
+                  class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded-sm shadow-sm"
                   @click="extractDirtyFields"
                 >
                   Extract dirty fields
                 </button>
               </div>
               <button
-                class="bg-indigo-500 text-white hover:bg-indigo-600 font-semibold py-2 px-4 rounded shadow"
+                class="bg-indigo-500 text-white hover:bg-indigo-600 font-semibold py-2 px-4 rounded-sm shadow-sm"
                 @click="submit"
               >
                 Submit
@@ -182,7 +182,7 @@
             <div>
               <div v-if="dirtyFields">
                 <span>Dirty fields</span>
-                <pre class="bg-warmGray-50 border rounded p-1">{{ dirtyFields }}</pre>
+                <pre class="bg-stone-50 border border-gray-200 rounded-sm p-1">{{ dirtyFields }}</pre>
               </div>
             </div>
           </div>

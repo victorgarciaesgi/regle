@@ -7,7 +7,7 @@
       v-model="modelValue"
       type="password"
       :class="{ 'border-green-500': field.$correct, 'border-red-400': field.$error }"
-      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+      class="mt-1 block w-full rounded-md border-gray-300 shadow-xs focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50"
       :placeholder
     />
     <div
@@ -62,7 +62,7 @@
       top: 0;
       width: 0;
       height: 100%;
-      @apply bg-red-400;
+      background-color: var(--color-red-400);
       transition: width 0.2s ease;
     }
 
@@ -74,19 +74,19 @@
     &.level-1 {
       &::before {
         width: 40%;
-        @apply bg-orange-300;
+        background-color: var(--color-orange-300);
       }
     }
     &.level-2 {
       &::before {
         width: 75%;
-        @apply bg-green-400;
+        background-color: var(--color-green-400);
       }
     }
     &.level-3 {
       &::before {
         width: 100%;
-        @apply bg-green-400;
+        background-color: var(--color-green-400);
       }
     }
   }
