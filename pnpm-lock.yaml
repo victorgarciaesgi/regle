@@ -343,8 +343,8 @@ importers:
         specifier: 15.0.5
         version: 15.0.5(magicast@0.5.5)
       corepack:
-        specifier: 0.35.0
-        version: 0.35.0
+        specifier: 0.37.0
+        version: 0.37.0
       happy-dom:
         specifier: 21.0.4
         version: 21.0.4
@@ -5087,8 +5087,8 @@ packages:
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
 
-  corepack@0.35.0:
-    resolution: {integrity: sha512-9BuIGHDFE7Zieor1CeRsvt7X7AJFEuJ6OnbSbsVprq83ChDFoBh1wP98NeUS9FT3ZwlzFllPElXcz/OiDf0YGw==}
+  corepack@0.37.0:
+    resolution: {integrity: sha512-UUwGVbTx7z3torUdJiXulXyhbU5T1KCpXamE5ol0COoO17+brpf26jy5ehZvG0Lo4tj2KRI1/c7oQkhYGWrTiw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -13350,7 +13350,7 @@ snapshots:
 
   core-util-is@1.0.3: {}
 
-  corepack@0.35.0: {}
+  corepack@0.37.0: {}
 
   cors@2.8.6:
     dependencies:
