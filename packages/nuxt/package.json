@@ -59,6 +59,7 @@
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
     "nuxt": "catalog:",
+    "pinia": "catalog:",
     "publint": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:",
@@ -68,10 +69,17 @@
     "vue": "catalog:",
     "vue-tsc": "catalog:"
   },
+  "peerDependencies": {
+    "pinia": ">=2.2.5"
+  },
+  "peerDependenciesMeta": {
+    "pinia": {
+      "optional": true
+    }
+  },
   "optionalDependencies": {
     "@regle/schemas": "workspace:*",
-    "@vue/devtools-api": ">=8.1.5",
-    "pinia": ">=4.1.0"
+    "@vue/devtools-api": ">=8.1.5"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

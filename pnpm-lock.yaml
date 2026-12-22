@@ -641,6 +641,9 @@ importers:
       nuxt:
         specifier: 'catalog:'
         version: 4.6.4(379bc668dd9a18a787a290be3feb1907)
+      pinia:
+        specifier: 'catalog:'
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3))
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -672,9 +675,6 @@ importers:
       '@vue/devtools-api':
         specifier: '>=8.1.5'
         version: 8.2.1
-      pinia:
-        specifier: '>=4.1.0'
-        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3))
 
   packages/nuxt/test/fixtures:
     dependencies:
