@@ -9,23 +9,13 @@ export async function generateSatoriBanner({
   name,
   title,
   description,
-  bread,
 }: {
   name: string;
   title: string;
   description: string;
-  bread: string[];
 }) {
   const parsedName = kebabCase(name);
   const outputDir = path.resolve(import.meta.dirname, './dist/assets');
-  const cacheDir = path.resolve(import.meta.dirname, './assets-cache');
-
-  if (fs.existsSync(path.join(cacheDir, `og-images_${parsedName}.txt`))) {
-    const readDataCache = await fs.promises.readFile(path.join(cacheDir, `og-images_${parsedName}.txt`), 'utf-8');
-    if (readDataCache === `${name}-${title}-${description}-${bread.join('-')}`) {
-      return `assets/og-images_${parsedName}.png`;
-    }
-  }
 
   const fontBuffer = await fs.promises.readFile(path.resolve(import.meta.dirname, './theme/inter.ttf'));
 
@@ -102,12 +92,6 @@ export async function generateSatoriBanner({
   const pngData = resvg.render();
   const pngBuffer = pngData.asPng();
   await fs.promises.writeFile(path.join(outputDir, `og-images_${parsedName}.png`), pngBuffer);
-
-  const dataCache = `${name}-${title}-${description}-${bread.join('-')}`;
-  if (!fs.existsSync(cacheDir)) {
-    fs.mkdirSync(cacheDir, { recursive: true });
-  }
-  await fs.promises.writeFile(path.join(cacheDir, `og-images_${parsedName}.txt`), dataCache);
 
   return `assets/og-images_${parsedName}.png`;
 }
