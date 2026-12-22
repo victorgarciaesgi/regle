@@ -61,15 +61,15 @@ export async function generateSatoriBanner({
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="900"
-        style="position:relative;top:-30px;left:-100px;opacity:0.7"
+        style="position:relative;top:-30px;left:-200px;opacity:0.7"
         height="500"
       >
         <defs>
           <filter id="f" x="-100%" y="-100%" width="400%" height="300%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="100"></feGaussianBlur>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="150 100"></feGaussianBlur>
           </filter>
         </defs>
-        <circle cx="400" cy="300" r="200" fill="#00bb7f" filter="url(#f)"></circle>
+        <ellipse cx="600" cy="300" rx="300" ry="200" fill="#00bb7f" filter="url(#f)"></ellipse>
       </svg>
     </div>
   </div>`;
