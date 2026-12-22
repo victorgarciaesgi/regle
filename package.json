@@ -1,6 +1,6 @@
 {
   "name": "regle",
-  "version": "1.30.2",
+  "version": "1.31.0",
   "private": true,
   "description": "Headless model-based form validation library for Vue.js",
   "homepage": "https://reglejs.dev/",
