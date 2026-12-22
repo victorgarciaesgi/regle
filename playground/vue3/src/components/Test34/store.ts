@@ -1,9 +1,9 @@
 import { defineStore, skipHydrate } from 'pinia';
-import { useRegle, type Regle } from '@regle/core';
+import { useRegle, type SuperCompatibleRegle } from '@regle/core';
 import { ref } from 'vue';
 
 export const useStore = defineStore('validation', () => {
-  const validations = ref<{ name: string; regle: Regle<any, any> }[]>([]);
+  const validations = ref<{ name: string; regle: SuperCompatibleRegle }[]>([]);
 
   function findValidation() {
     return validations.value.find((validation) => validation.name === 'example')?.regle;
