@@ -106,8 +106,6 @@ overrides:
   # Security: @vue/test-utils -> js-beautify pins glob@13 / minimatch@10 (fixed in glob@14.0.2).
   'glob@^13': ^14.0.2
   'minimatch@^10': ^11.0.1
-  # Security: satori -> @shuding/opentype.js pins fflate@0.7.4.
-  'fflate@~0.7': ^0.7.5
 peerDependencyRules:
   allowAny:
     - vite
