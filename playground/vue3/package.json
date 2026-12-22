@@ -22,7 +22,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@andypf/json-viewer": "2.8.1",
+    "@andypf/json-viewer": "3.0.1",
     "@tsconfig/node20": "20.1.11",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
