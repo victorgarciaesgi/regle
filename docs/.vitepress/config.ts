@@ -283,7 +283,6 @@ export default defineConfig({
           name: relativePath,
           title: pageTitle,
           description: pageDescription,
-          bread: [],
         });
 
         assets.push(`/${satoriImagePath}`);

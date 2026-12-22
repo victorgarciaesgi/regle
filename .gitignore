@@ -39,7 +39,6 @@ lib
 
 docs/.vitepress/dist
 docs/.vitepress/cache
-docs/.vitepress/assets-cache
 
 # Coverage directory used by tools like istanbul
 coverage
