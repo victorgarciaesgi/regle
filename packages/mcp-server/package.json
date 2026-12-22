@@ -65,7 +65,7 @@
     "@arethetypeswrong/core": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
-    "dotenv": "17.4.2",
+    "dotenv": "18.0.10",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",
