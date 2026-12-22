@@ -38,7 +38,7 @@ catalog:
   '@vue/server-renderer': 3.5.47
   '@vue/shared': 3.5.47
   '@vue/test-utils': 2.6.0
-  arktype: 2.2.9
+  arktype: 3.0.9
   check-password-strength: 3.0.0
   nuxt: 4.7.1
   pinia: 4.1.0
