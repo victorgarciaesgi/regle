@@ -1,4 +1,4 @@
-import type { EmptyObject, IsAny, IsUnknown, OrAll } from 'type-fest';
+import type { EmptyObject, IsAny, IsUnknown, OrAll, Paths } from 'type-fest';
 import type { MaybeRef, UnwrapRef } from 'vue';
 import type { FieldRegleBehaviourOptions } from '../core';
 import type {
@@ -71,7 +71,7 @@ export type RegleExternalErrorTree<TState = MaybeRef<Record<string, any> | any[]
           } & {
             $self?: RegleFieldIssue[];
           })
-        | Partial<Record<string, string[]>>;
+        | Partial<Record<Paths<TState, { maxRecursionDepth: 2 }> | (string & {}), string[]>>;
 
 export type RegleExternalIssueTree<TState = MaybeRef<Record<string, any> | any[]>, TSchema extends boolean = false> =
   IsAny<TState> extends true
@@ -88,7 +88,7 @@ export type RegleExternalIssueTree<TState = MaybeRef<Record<string, any> | any[]
           } & {
             $self?: RegleExternalFieldIssue[];
           })
-        | Partial<Record<string, RegleExternalFieldIssue[]>>;
+        | Partial<Record<Paths<TState, { maxRecursionDepth: 2 }> | (string & {}), RegleExternalFieldIssue[]>>;
 
 export type RegleExternalSchemaErrorTree<
   TState = MaybeRef<Record<string, any> | any[]>,
