@@ -71,7 +71,7 @@ export type RegleExternalErrorTree<TState = MaybeRef<Record<string, any> | any[]
           } & {
             $self?: RegleFieldIssue[];
           })
-        | Partial<Record<Paths<TState> | (string & {}), string[]>>;
+        | Partial<Record<Paths<TState, { maxRecursionDepth: 2 }> | (string & {}), string[]>>;
 
 export type RegleExternalIssueTree<TState = MaybeRef<Record<string, any> | any[]>, TSchema extends boolean = false> =
   IsAny<TState> extends true
@@ -88,7 +88,7 @@ export type RegleExternalIssueTree<TState = MaybeRef<Record<string, any> | any[]
           } & {
             $self?: RegleExternalFieldIssue[];
           })
-        | Partial<Record<Paths<TState> | (string & {}), RegleExternalFieldIssue[]>>;
+        | Partial<Record<Paths<TState, { maxRecursionDepth: 2 }> | (string & {}), RegleExternalFieldIssue[]>>;
 
 export type RegleExternalSchemaErrorTree<
   TState = MaybeRef<Record<string, any> | any[]>,
